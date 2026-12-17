@@ -45,9 +45,14 @@ def organizar(caminho):
                conteudo = os.listdir(caminho_completo)
                for arquivo in conteudo:
                     extensao_arquivo = os.path.splitext(arquivo)[1] #acha as extensoes dos arquivos
-                    print(extensao_arquivo)
+                    
 
                     for tipo, extensao in categorias_arquivos.items():
-                         if tipo and extensao in extensao_arquivo:
-                              print("teste")
+                         if extensao_arquivo in extensao:
+                              print(f"arquivos encontrados{arquivo}")
+                              print(f"Categoria identificada: {tipo}")
+                              print("-" * 30)
+                              
+                             
+                         
                             
