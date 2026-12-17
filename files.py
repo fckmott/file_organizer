@@ -35,13 +35,19 @@ def organizar(caminho):
     "Imagens": [".png", ".jpg", ".jpeg"],
     "Documentos": [".pdf", ".docx", ".txt"]
 }
-     diretorios = os.listdir(caminho)
+     
+     
+     diretorios = os.listdir(caminho)   #lista os diretorios do caminho passado
      for diretorio in categorias:
           if diretorio in diretorios:
-               caminho_completo = os.path.join(caminho, diretorio)
+               caminho_completo = os.path.join(caminho, diretorio) 
+               #mostra o caminho completo dos diretorios achados e os lista
                conteudo = os.listdir(caminho_completo)
-               for tipo, extensao in categorias_arquivos.items():
-                    if extensao in conteudo:
-                         print("teste")
-                    elif tipo in conteudo:
-                         print("teste")
+               for arquivo in conteudo:
+                    extensao_arquivo = os.path.splitext(arquivo)[1] #acha as extensoes dos arquivos
+                    print(extensao_arquivo)
+
+                    for tipo, extensao in categorias_arquivos.items():
+                         if tipo and extensao in extensao_arquivo:
+                              print("teste")
+                            
